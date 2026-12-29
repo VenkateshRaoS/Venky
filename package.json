@@ -1,0 +1,20 @@
+{
+  "name": "sgppl-2-auction",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SGPPL-2 cricket player registration, UTR verification and live IPL-style auction.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0",
+    "multer": "^2.5.0",
+    "sharp": "^0.34.5",
+    "mongodb": "^6.20.0"
+  }
+}

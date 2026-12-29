@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>SGPPL-2 Player Registration</title>
+    <style>
+      :root {
+        --bg: #071426;
+        --panel: #10233d;
+        --line: #29415f;
+        --gold: #f4c75e;
+        --muted: #a9bad0;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: #f7f9fc;
+        font:
+          15px/1.5 system-ui,
+          Arial;
+      }
+      .wrap {
+        max-width: 850px;
+        margin: auto;
+        padding: 22px;
+      }
+      .brand {
+        font-size: clamp(25px, 5vw, 40px);
+        font-weight: 950;
+        color: var(--gold);
+      }
+      .muted,
+      .small {
+        color: var(--muted);
+      }
+      .small {
+        font-size: 12px;
+      }
+      .panel {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 20px;
+        margin-top: 18px;
+      }
+      label {
+        display: block;
+        margin: 13px 0 6px;
+        color: #dce7f4;
+        font-size: 14px;
+      }
+      input,
+      select {
+        width: 100%;
+        padding: 12px;
+        border-radius: 9px;
+        border: 1px solid #35506e;
+        background: #08182b;
+        color: white;
+        font: inherit;
+      }
+      button {
+        background: var(--gold);
+        color: #172033;
+        font-weight: 800;
+        border: 0;
+        border-radius: 9px;
+        padding: 13px 18px;
+        font: inherit;
+        cursor: pointer;
+      }
+      .qrgrid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+      .qr {
+        border: 1px dashed #55708d;
+        border-radius: 10px;
+        padding: 12px;
+        text-align: center;
+        background: #0a1b30;
+      }
+      .qr input {
+        width: auto;
+      }
+      .qr img {
+        width: 100%;
+        max-height: 140px;
+        object-fit: contain;
+        display: block;
+        margin: 8px auto;
+      }
+      .notice {
+        padding: 12px;
+        border-radius: 9px;
+        background: #193d39;
+        color: #c8f4df;
+        margin-top: 14px;
+      }
+      .error {
+        background: #49232b;
+        color: #ffdce0;
+      }
+      @media (max-width: 600px) {
+        .qrgrid {
+          grid-template-columns: 1fr;
+        }
+      }
+      .hidden {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <div class="brand">🏆 SGPPL-2</div>
+      <div class="muted">SEASON 2 • PLAYER REGISTRATION</div>
+      <section class="panel">
+        <h2>Player Registration Form</h2>
+        <p class="muted">
+          Submit your details and payment UTR. Your registration will remain
+          pending until the tournament admin verifies your payment.
+        </p>
+        <form id="form" hidden>
+          <label>Player photo · JPG, PNG or WebP up to 10 MB</label
+          ><input
+            id="photo"
+            name="photo"
+            type="file"
+            accept="image/png,image/jpeg,image/webp"
+            required
+          /><label>Player name</label
+          ><input
+            id="name"
+            name="name"
+            required
+            maxlength="70"
+            placeholder="Enter full name"
+          /><label>Playing role</label
+          ><select id="role" name="role">
+            <option>Batsman</option>
+            <option>All-Rounder</option>
+            <option>Bowler</option>
+            <option>Wicket-Keeper</option></select
+          ><label>Village</label
+          ><input
+            id="village"
+            name="village"
+            required
+            maxlength="70"
+            placeholder="Enter village"
+          /><label>Phone number</label
+          ><input
+            id="phone"
+            name="phone"
+            type="tel"
+            inputmode="numeric"
+            autocomplete="tel"
+            required
+            minlength="10"
+            maxlength="10"
+            pattern="[6-9][0-9]{9}"
+            placeholder="Enter 10-digit mobile number"
+          /><label>Choose one PhonePe scanner</label>
+          <div class="qrgrid">
+            <label class="qr"
+              ><input type="radio" name="scanner" value="Scanner 1" checked /><b
+                >Scanner 1</b
+              ><img src="scanner1.png" alt="Scanner 1 QR" /><span class="small"
+                >Organizer QR</span
+              ></label
+            ><label class="qr"
+              ><input type="radio" name="scanner" value="Scanner 2" /><b
+                >Scanner 2</b
+              ><img src="scanner2.png" alt="Scanner 2 QR" /><span class="small"
+                >Organizer QR</span
+              ></label
+            ><label class="qr"
+              ><input type="radio" name="scanner" value="Scanner 3" /><b
+                >Scanner 3</b
+              ><img src="scanner3.png" alt="Scanner 3 QR" /><span class="small"
+                >Organizer QR</span
+              ></label
+            >
+          </div>
+          <label
+            >Payment reference (UTR)<input
+              name="utr"
+              minlength="6"
+              maxlength="40"
+              required
+          /></label>
+          <label
+            >Payment screenshot · up to 10 MB<input
+              type="file"
+              name="receipt"
+              accept="image/png,image/jpeg,image/webp"
+              required
+          /></label>
+          <p class="small">
+            Your photo, name, village and playing role may appear on the auction
+            room display. Only organisers can view your phone and payment
+            details.
+          </p>
+          <button style="width: 100%">Submit Registration</button>
+        </form>
+        <div id="message" role="status">Checking registration…</div>
+      </section>
+    </main>
+    <script src="/register.js"></script>
+  </body>
+</html>

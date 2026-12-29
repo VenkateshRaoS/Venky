@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>SGPPL-2 Projector Auction Display</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: radial-gradient(ellipse at 50% 0, #24456b, #071426 65%);
+        color: #fff;
+        font:
+          20px/1.4 system-ui,
+          Arial;
+      }
+      .screen {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 25px;
+      }
+      .brand {
+        font-size: clamp(24px, 3vw, 48px);
+        font-weight: 950;
+        color: #f4c75e;
+        letter-spacing: 2px;
+      }
+      .sub {
+        font-size: clamp(13px, 1.5vw, 22px);
+        letter-spacing: 5px;
+        color: #b9cce0;
+      }
+      .serial {
+        margin-top: 25px;
+        color: #f4c75e;
+        letter-spacing: 3px;
+      }
+      .img {
+        width: min(32vw, 38vh);
+        height: min(32vw, 38vh);
+        min-width: 190px;
+        min-height: 190px;
+        object-fit: cover;
+        border: 5px solid #f4c75e;
+        border-radius: 18px;
+        margin: 22px 0 8px;
+        background: #19314d;
+      }
+      .name {
+        font-size: clamp(36px, 5vw, 82px);
+        font-weight: 950;
+        margin: 5px;
+      }
+      .role {
+        font-size: clamp(19px, 2vw, 30px);
+        background: #244c70;
+        padding: 8px 24px;
+        border-radius: 30px;
+      }
+      .village {
+        font-size: clamp(18px, 2vw, 30px);
+        color: #c4d5e8;
+        margin: 12px;
+      }
+      .bid {
+        font-size: clamp(42px, 6vw, 90px);
+        font-weight: 950;
+        color: #f4c75e;
+      }
+      .label {
+        font-size: 14px;
+        letter-spacing: 3px;
+        color: #b9cce0;
+      }
+      .status {
+        font-size: clamp(32px, 5vw, 72px);
+        font-weight: 1000;
+        color: #f4d16d;
+        margin-top: 15px;
+      }
+      .footer {
+        position: fixed;
+        bottom: 12px;
+        color: #a9bad0;
+        font-size: 12px;
+        letter-spacing: 3px;
+      }
+      @media (max-width: 650px) {
+        .img {
+          width: 220px;
+          height: 220px;
+        }
+      }
+      @media (min-width: 651px) {
+        .screen {
+          padding: 1vh 3vw;
+          line-height: 1.15;
+        }
+        .brand {
+          font-size: 4vh;
+        }
+        .sub,
+        .serial,
+        .label,
+        .footer {
+          font-size: 2vh;
+          margin: 1vh 0;
+        }
+        .img {
+          min-height: 0;
+          min-width: 0;
+          width: 32vh;
+          height: 32vh;
+          margin: 1vh 0;
+        }
+        .name {
+          font-size: 5vh;
+          overflow-wrap: anywhere;
+        }
+        .role,
+        .village {
+          font-size: 2.6vh;
+          margin: 0.5vh 0;
+          overflow-wrap: anywhere;
+        }
+        .bid {
+          font-size: 7vh;
+        }
+        .status {
+          font-size: 4vh;
+          margin: 1vh;
+          overflow-wrap: anywhere;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="screen">
+      <div class="brand">🏆 SGPPL-2</div>
+      <div class="sub">SEASON 2 • MEGA PLAYER AUCTION</div>
+      <div id="serial" class="serial">PLAYER —</div>
+      <img hidden id="photo" class="img" alt="Player photograph" />
+      <div id="name" class="name">AUCTION ROOM</div>
+      <div id="role" class="role">Waiting for admin to select a player</div>
+      <div id="village" class="village">Player details will appear here</div>
+      <div class="label">CURRENT BID</div>
+      <div id="bid" class="bid">₹50</div>
+      <div id="status" class="status"></div>
+      <div class="footer">SGPPL-2 • OFFICIAL AUCTION ROOM DISPLAY</div>
+    </main>
+    <script src="/projector.js"></script>
+  </body>
+</html>

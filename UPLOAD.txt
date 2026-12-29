@@ -1,0 +1,20 @@
+SGPPL-2 for VenkateshRaoS/Venky
+
+The SGPPL-2-Auction folder contains the complete source for local testing. See README.md.
+SGPPL-2.bundle holds the same source as a Git commit. It excludes all credentials and payment images.
+
+To add that commit to Venky with your own GitHub account, extract this ZIP.
+Open PowerShell in the extracted folder containing SGPPL-2.bundle.
+Use Git for Windows. Run one line at a time. Stop if any command fails.
+
+git clone https://github.com/VenkateshRaoS/Venky.git Venky-review
+cd Venky-review
+git switch -c sgppl2-launch
+git fetch ../SGPPL-2.bundle main
+git cherry-pick FETCH_HEAD
+git show --stat
+git push -u origin sgppl2-launch
+
+Review and merge the branch on GitHub when ready. Keep the existing abc.txt.
+This adds a separate branch. It does not force-push, change repository visibility or deploy the site.
+Venky is public. Do not commit a real .env file, player records, or QR codes.
